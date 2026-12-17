@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "publisher": "Groundgame (candidate.gg)",
+  "catalog_page": "https://candidate.gg/open-data/",
+  "license": "CC-BY-4.0",
+  "license_name": "Creative Commons Attribution 4.0 International",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "Source: Groundgame, https://candidate.gg/open-data/ (CC-BY-4.0)",
+  "attribution_html": "Data: <a href=\"https://candidate.gg/open-data/\">Groundgame open civic data</a> (CC-BY-4.0)",
+  "updated": "2026-12-15",
+  "generator": "groundgame/site/scripts/generate-open-data.mjs",
+  "datasets": [
+    {
+      "id": "2027-us-local-election-deadlines",
+      "title": "2027 US local election and filing deadlines",
+      "description": "Headline 2027 local election dates and candidate filing dates or windows for every state where Groundgame is open, each read from an official statute or election office page and linked to it. States that set no single 2027 local date carry one row quoting their first verified calendar rule.",
+      "landing_page": "https://candidate.gg/tools/filing-deadline-finder/",
+      "data_updated": "2026-12-15",
+      "row_count": 124,
+      "state_count": 38,
+      "columns": [
+        "state_code",
+        "state_name",
+        "fact_type",
+        "fact_id",
+        "label",
+        "date_2027",
+        "description",
+        "source_url",
+        "source_status",
+        "verified_on",
+        "guide_url",
+        "finder_url"
+      ],
+      "files": [
+        {
+          "path": "/data/2027-us-local-election-deadlines.csv",
+          "url": "https://candidate.gg/data/2027-us-local-election-deadlines.csv",
+          "encoding_format": "text/csv",
+          "bytes": 53550,
+          "sha256": "6db1c244f2f4bcec659de765edd23c0c7ef6743c650867cc1d2a5b531e528a6d"
+        },
+        {
+          "path": "/data/2027-us-local-election-deadlines.json",
+          "url": "https://candidate.gg/data/2027-us-local-election-deadlines.json",
+          "encoding_format": "application/json",
+          "bytes": 91022,
+          "sha256": "7e183040106d6eee777a5836f10d5bfa1adfdc630590655a82a2e6e99499b338"
+        }
+      ]
+    },
+    {
+      "id": "us-state-voter-file-costs",
+      "title": "US state voter list costs",
+      "description": "The official fee for a state's voter list, quoted from official state or county election pages, forms or statutes with the date read, for every state where Groundgame is open, plus each state's official request page.",
+      "landing_page": "https://candidate.gg/voter-file-costs/",
+      "data_updated": "2026-12-04",
+      "row_count": 38,
+      "state_count": 38,
+      "columns": [
+        "state_code",
+        "state_name",
+        "official_fee",
+        "fee_is_summary",
+        "fee_note",
+        "fee_source_url",
+        "fee_source_label",
+        "fee_verified_on",
+        "official_portal_url",
+        "groundgame_list_availability",
+        "citation_url",
+        "state_page_url"
+      ],
+      "files": [
+        {
+          "path": "/data/us-state-voter-file-costs.csv",
+          "url": "https://candidate.gg/data/us-state-voter-file-costs.csv",
+          "encoding_format": "text/csv",
+          "bytes": 22458,
+          "sha256": "5da03b40fbceabe8572b0b703498348a70cbd9b9c991c6b6a0cff62991e233d9"
+        },
+        {
+          "path": "/data/us-state-voter-file-costs.json",
+          "url": "https://candidate.gg/data/us-state-voter-file-costs.json",
+          "encoding_format": "application/json",
+          "bytes": 37449,
+          "sha256": "4456905925fbc9a58b147e2a5ee6b6c871339d3e8270de8029610df4e29fdab8"
+        }
+      ]
+    }
+  ]
+}
