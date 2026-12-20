@@ -8,7 +8,7 @@
   "publisher": "Groundgame (candidate.gg)",
   "landing_page": "https://candidate.gg/voter-file-costs/",
   "catalog_page": "https://candidate.gg/open-data/",
-  "data_updated": "2026-12-04",
+  "data_updated": "2026-12-20",
   "row_count": 38,
   "state_count": 38,
   "columns": [
@@ -499,12 +499,12 @@
     {
       "state_code": "sd",
       "state_name": "South Dakota",
-      "official_fee": "No charge by statute for the Secretary of State's public registration post (SDCL 12-4-37). Statutory caps for paid Secretary of State copies are up to $225 electronic whole-state, $50 county paper, or $100 legislative district paper.",
+      "official_fee": "No charge by statute for the Secretary of State's public registration post (SDCL 12-4-37). Current Secretary of State request form lists $225 electronic whole-state, $1,000 paper whole-state, $25 electronic legislative district, and $100 paper legislative district.",
       "fee_is_summary": true,
-      "fee_note": "SDCL 12-4-39 caps paid copy fees set by administrative rule; ask your county auditor for county copy pricing.",
-      "fee_source_url": "https://sdlegislature.gov/Statutes/12-4-37",
-      "fee_source_label": "South Dakota Codified Laws 12-4-37 (South Dakota Legislature)",
-      "fee_verified_on": "2026-12-04",
+      "fee_note": "Verified against the live South Dakota Secretary of State fillable voter file request form (20251203) and SDCL 12-4-37 / 12-4-39; confirm local county auditor copy fees directly.",
+      "fee_source_url": "https://www.sdsos.gov/elections-voting/upcoming-elections/assets/20251203VoterFileRequestFormFILLABLE.pdf",
+      "fee_source_label": "South Dakota Secretary of State, fillable voter file request form (Dec. 2025)",
+      "fee_verified_on": "2026-12-20",
       "official_portal_url": "https://sdlegislature.gov/Statutes/12-4-37",
       "groundgame_list_availability": "preloaded",
       "citation_url": "https://candidate.gg/voter-file-costs/",
@@ -594,5 +594,6 @@
       "citation_url": "https://candidate.gg/voter-file-costs/",
       "state_page_url": "https://candidate.gg/states/wyoming/"
     }
-  ]
+  ],
+  "updated": "2026-12-20"
 }
