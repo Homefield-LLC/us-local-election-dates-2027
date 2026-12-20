@@ -16,7 +16,7 @@
       "description": "Headline 2027 local election dates and candidate filing dates or windows for every state where Groundgame is open, each read from an official statute or election office page and linked to it. States that set no single 2027 local date carry one row quoting their first verified calendar rule.",
       "landing_page": "https://candidate.gg/tools/filing-deadline-finder/",
       "data_updated": "2026-12-20",
-      "row_count": 130,
+      "row_count": 131,
       "state_count": 38,
       "columns": [
         "state_code",
@@ -37,15 +37,15 @@
           "path": "/data/2027-us-local-election-deadlines.csv",
           "url": "https://candidate.gg/data/2027-us-local-election-deadlines.csv",
           "encoding_format": "text/csv",
-          "bytes": 56306,
-          "sha256": "2cc61fff496a6d8ff7a9935c83cb3a13ee224b832b134764dc1a426f41eb13d1"
+          "bytes": 57881,
+          "sha256": "8d16330639cff17fee9620aa39b8bbcd6c9ed0ddfcd406356a6005d6408d7835"
         },
         {
           "path": "/data/2027-us-local-election-deadlines.json",
           "url": "https://candidate.gg/data/2027-us-local-election-deadlines.json",
           "encoding_format": "application/json",
-          "bytes": 95485,
-          "sha256": "aa56df5920fa3248375a184f937825fefa654f8f0a0a16594fcf4ebe34c60d79"
+          "bytes": 97311,
+          "sha256": "f68ae8cea908845c7be3f280fb8642106197118dac4965041f19705f41393801"
         }
       ]
     },
@@ -76,15 +76,15 @@
           "path": "/data/us-state-voter-file-costs.csv",
           "url": "https://candidate.gg/data/us-state-voter-file-costs.csv",
           "encoding_format": "text/csv",
-          "bytes": 22640,
-          "sha256": "742aca101bf7e49be9a27c3ce51052b030ee7969969260c2f7bd6c41f4d8afe0"
+          "bytes": 23089,
+          "sha256": "cf762c8dadecca4f30b594db65afda36ba8897cd9e49a26e456ac624562c6e90"
         },
         {
           "path": "/data/us-state-voter-file-costs.json",
           "url": "https://candidate.gg/data/us-state-voter-file-costs.json",
           "encoding_format": "application/json",
-          "bytes": 37656,
-          "sha256": "4895194403b07091212f1b4fc162a9855353fbb93f6f27cb6c0ec53521acc307"
+          "bytes": 38074,
+          "sha256": "65b50a997732659b8923f33abb4dda39550891184e6738d800b2ca204cd7bd20"
         }
       ]
     }

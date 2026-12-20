@@ -67,7 +67,7 @@
       "state_name": "Alabama",
       "official_fee": "Electronic copy: one cent ($0.01) per voter record. No minimum fee.",
       "fee_is_summary": false,
-      "fee_note": "The form's fee schedule says it is authorized per Section 17-4-38 of the Ala. Code.",
+      "fee_note": "The form's fee schedule says it is authorized per Section 17-4-38 of the Ala. Code. Confirm current electronic copy fee and $1,000 statutory cap status (Ala. Code 17-4-38(b)) with the Alabama Secretary of State before paying.",
       "fee_source_url": "https://www.sos.alabama.gov/sites/default/files/voter-pdfs/VoterListRequestForm.pdf",
       "fee_source_label": "Alabama Secretary of State, voter registration information request form",
       "fee_verified_on": "2026-12-03",
@@ -169,7 +169,7 @@
       "fee_source_url": "",
       "fee_source_label": "",
       "fee_verified_on": "",
-      "official_portal_url": "",
+      "official_portal_url": "https://elections.hawaii.gov/",
       "groundgame_list_availability": "bring_your_own",
       "citation_url": "https://candidate.gg/voter-file-costs/",
       "state_page_url": "https://candidate.gg/states/hawaii/"
@@ -221,7 +221,7 @@
       "state_name": "Kentucky",
       "official_fee": "$40.00 minimum charge; $10.00 per precinct up to 10 precincts ($100.00), then $1.00 per additional precinct. Whole-state request: $4,000.00.",
       "fee_is_summary": true,
-      "fee_note": "From the Board's published Pricing and Report Formatting sheet; password-protected electronic format carries the same per-precinct rate.",
+      "fee_note": "From the Board's published Pricing and Report Formatting sheet; password-protected electronic format carries the same per-precinct rate. Official SBE pricing sheet lists $4,000.00 whole-state while Form SBE-84 has cited $2,000.00; confirm current whole-state fee with SBE before paying.",
       "fee_source_url": "https://elect.ky.gov/Candidates/Pages/Request-Voter-Registration-Data.aspx",
       "fee_source_label": "Kentucky State Board of Elections, request voter registration data",
       "fee_verified_on": "2026-12-04",
@@ -499,13 +499,13 @@
     {
       "state_code": "sd",
       "state_name": "South Dakota",
-      "official_fee": "No charge by statute for the Secretary of State's public registration post (SDCL 12-4-37). Current Secretary of State request form lists $225 electronic whole-state, $1,000 paper whole-state, $25 electronic legislative district, and $100 paper legislative district.",
+      "official_fee": "No charge by statute for the Secretary of State's public registration posting (SDCL 12-4-37). Paid whole-state copies: $225 electronic or $1,000 paper; legislative district copies: $25 electronic or $100 paper.",
       "fee_is_summary": true,
-      "fee_note": "Verified against the live South Dakota Secretary of State fillable voter file request form (20251203) and SDCL 12-4-37 / 12-4-39; confirm local county auditor copy fees directly.",
+      "fee_note": "SDCL 12-4-39 caps paid copy fees set by administrative rule; ask your county auditor for county copy pricing. County, school, and municipal lists come from county auditors; confirm current fee schedule with the Secretary of State or county auditor. No resale, commercial use, or open internet posting (SDCL 12-4-41).",
       "fee_source_url": "https://www.sdsos.gov/elections-voting/upcoming-elections/assets/20251203VoterFileRequestFormFILLABLE.pdf",
-      "fee_source_label": "South Dakota Secretary of State, fillable voter file request form (Dec. 2025)",
+      "fee_source_label": "South Dakota Secretary of State Voter List Request Form",
       "fee_verified_on": "2026-12-20",
-      "official_portal_url": "https://sdlegislature.gov/Statutes/12-4-37",
+      "official_portal_url": "https://www.sdsos.gov/elections-voting/upcoming-elections/assets/20251203VoterFileRequestFormFILLABLE.pdf",
       "groundgame_list_availability": "preloaded",
       "citation_url": "https://candidate.gg/voter-file-costs/",
       "state_page_url": "https://candidate.gg/states/south-dakota/"
@@ -594,6 +594,5 @@
       "citation_url": "https://candidate.gg/voter-file-costs/",
       "state_page_url": "https://candidate.gg/states/wyoming/"
     }
-  ],
-  "updated": "2026-12-20"
+  ]
 }
