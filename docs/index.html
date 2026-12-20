@@ -1,0 +1,821 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>2027 US Local Election Deadlines and State Voter List Costs | Open Civic Data</title>
+  <meta
+    name="description"
+    content="Searchable CC-BY-4.0 open civic dataset of 2027 US local election dates, candidate filing deadlines, and official state voter list fees compiled from primary .gov sources by Groundgame."
+  />
+  <link rel="canonical" href="https://candidate.gg/open-data/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="2027 US Local Election Deadlines and State Voter List Costs" />
+  <meta
+    property="og:description"
+    content="Open, citable CC-BY-4.0 dataset of 2027 US local election dates, filing deadlines, and official state voter list fees verified against primary .gov statutes and election offices."
+  />
+  <meta property="og:url" content="https://homefield-llc.github.io/us-local-election-dates-2027/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    "name": "2027 US Local Election Deadlines and State Voter List Costs",
+    "description": "Open, citable CC-BY-4.0 reference datasets covering 2027 US local election dates, candidate filing deadlines, and official state voter list fees verified directly against state statutes and official election offices.",
+    "url": "https://candidate.gg/open-data/",
+    "sameAs": "https://github.com/Homefield-LLC/us-local-election-dates-2027",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "isAccessibleForFree": true,
+    "creator": {
+      "@type": "Organization",
+      "name": "Groundgame",
+      "legalName": "Homefield Groundgame LLC",
+      "url": "https://candidate.gg/"
+    },
+    "distribution": [
+      {
+        "@type": "DataDownload",
+        "encodingFormat": "text/csv",
+        "contentUrl": "https://raw.githubusercontent.com/Homefield-LLC/us-local-election-dates-2027/main/data/2027-us-local-election-deadlines.csv"
+      },
+      {
+        "@type": "DataDownload",
+        "encodingFormat": "application/json",
+        "contentUrl": "https://raw.githubusercontent.com/Homefield-LLC/us-local-election-dates-2027/main/data/2027-us-local-election-deadlines.json"
+      },
+      {
+        "@type": "DataDownload",
+        "encodingFormat": "text/csv",
+        "contentUrl": "https://raw.githubusercontent.com/Homefield-LLC/us-local-election-dates-2027/main/data/us-state-voter-file-costs.csv"
+      },
+      {
+        "@type": "DataDownload",
+        "encodingFormat": "application/json",
+        "contentUrl": "https://raw.githubusercontent.com/Homefield-LLC/us-local-election-dates-2027/main/data/us-state-voter-file-costs.json"
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f8f7f4;
+      --surface: #ffffff;
+      --ink: #18181b;
+      --ink-muted: #3f3f46;
+      --border: #d4d4d8;
+      --accent: #0b4632;
+      --accent-soft: #ecfdf5;
+      --accent-border: #a7f3d0;
+      --badge-filing: #1e3a8a;
+      --badge-filing-bg: #eff6ff;
+      --badge-election: #0b4632;
+      --badge-election-bg: #ecfdf5;
+      --badge-rule: #713f12;
+      --badge-rule-bg: #fefce8;
+      --radius: 10px;
+      --maxw: 1120px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+    a { color: var(--accent); text-underline-offset: 2px; }
+    a:hover { color: var(--ink); }
+    .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 20px; }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 28px 0 24px;
+    }
+    .kicker {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 8px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.6rem, 3.2vw, 2.25rem);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+    .lede {
+      margin: 0 0 18px;
+      max-width: 78ch;
+      color: var(--ink-muted);
+      font-size: 1.02rem;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      min-height: 42px;
+      padding: 8px 15px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: #083526; color: #ffffff; }
+    .btn:hover { border-color: var(--ink); }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin: 22px 0;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+    }
+    .stat-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+    }
+    .stat-val {
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin-top: 4px;
+      color: var(--ink);
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 18px 0 14px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+    .tab-btn {
+      min-height: 44px;
+      padding: 8px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    .tab-btn[aria-selected="true"] {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .controls {
+      display: grid;
+      grid-template-columns: minmax(180px, 240px) minmax(200px, 1fr) auto;
+      gap: 10px;
+      margin-bottom: 14px;
+      align-items: center;
+    }
+    @media (max-width: 760px) {
+      .controls { grid-template-columns: 1fr; }
+    }
+    select, input[type="search"] {
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.95rem;
+    }
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip {
+      min-height: 40px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip[aria-pressed="true"] {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .meta-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+    }
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 1px solid #e4e4e7;
+      vertical-align: top;
+    }
+    th {
+      background: #f4f4f5;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: none; }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge-filing { background: var(--badge-filing-bg); color: var(--badge-filing); }
+    .badge-election { background: var(--badge-election-bg); color: var(--badge-election); }
+    .badge-rule { background: var(--badge-rule-bg); color: var(--badge-rule); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.86rem; }
+    .muted { color: var(--ink-muted); font-size: 0.86rem; }
+    section.panel {
+      margin: 28px 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+    section.panel h2 { margin: 0 0 8px; font-size: 1.2rem; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+    .subcard {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      background: var(--bg);
+    }
+    .subcard h3 { margin: 0 0 6px; font-size: 1rem; }
+    pre {
+      margin: 8px 0 10px;
+      padding: 10px 12px;
+      background: #18181b;
+      color: #fafafa;
+      border-radius: 6px;
+      overflow-x: auto;
+      font-size: 0.82rem;
+      line-height: 1.45;
+    }
+    .status-note {
+      padding: 18px;
+      color: var(--ink-muted);
+      text-align: center;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 22px 0;
+      margin-top: 36px;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <p class="kicker">Open Civic Reference Data · CC-BY-4.0</p>
+      <h1>2027 US Local Election Deadlines and State Voter List Costs</h1>
+      <p class="lede">
+        Verified 2027 municipal and local election dates, candidate filing windows, and official state voter list fees read directly from state statutes and official election office pages. Published by Groundgame (<a href="https://candidate.gg/">candidate.gg</a>) for local candidates, reporters, researchers, and civic developers.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://candidate.gg/tools/filing-deadline-finder/">Open 2027 Filing Deadline Finder</a>
+        <a class="btn" href="https://candidate.gg/open-data/">Canonical Open-Data Hub</a>
+        <a class="btn" href="https://candidate.gg/voter-file-costs/">State Fee Comparison</a>
+        <a class="btn" href="https://github.com/Homefield-LLC/us-local-election-dates-2027">GitHub Repository</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="stats" aria-label="Dataset summary">
+      <div class="stat-card">
+        <div class="stat-label">States Covered</div>
+        <div class="stat-val" id="stat-states">--</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">2027 Date &amp; Filing Rows</div>
+        <div class="stat-val" id="stat-deadlines">--</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">State Fee Schedules</div>
+        <div class="stat-val" id="stat-fees">--</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Last Verified</div>
+        <div class="stat-val" id="stat-updated">--</div>
+      </div>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Dataset tables">
+      <button id="tab-deadlines" class="tab-btn" role="tab" aria-selected="true" aria-controls="panel-deadlines" type="button">
+        2027 Election &amp; Filing Deadlines
+      </button>
+      <button id="tab-fees" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-fees" type="button">
+        Official State Voter List Fees
+      </button>
+    </div>
+
+    <section id="panel-deadlines" role="tabpanel" aria-labelledby="tab-deadlines">
+      <div class="controls">
+        <label>
+          <span class="muted" style="display:block;margin-bottom:4px;">Filter by state</span>
+          <select id="deadline-state" aria-label="Filter deadlines by state">
+            <option value="">All states</option>
+          </select>
+        </label>
+        <label>
+          <span class="muted" style="display:block;margin-bottom:4px;">Search dates, offices, or statutes</span>
+          <input id="deadline-search" type="search" placeholder="e.g. Pennsylvania, petition, runoff, primary..." />
+        </label>
+        <div>
+          <span class="muted" style="display:block;margin-bottom:4px;">Record type</span>
+          <div class="chip-group" role="group" aria-label="Record type filter">
+            <button class="chip" data-fact-type="all" aria-pressed="true" type="button">All</button>
+            <button class="chip" data-fact-type="filing_date" aria-pressed="false" type="button">Filing</button>
+            <button class="chip" data-fact-type="election_date" aria-pressed="false" type="button">Election Day</button>
+            <button class="chip" data-fact-type="no_single_state_date" aria-pressed="false" type="button">Local Rule</button>
+          </div>
+        </div>
+      </div>
+      <div class="meta-bar">
+        <span id="deadline-count">Loading verified 2027 rows...</span>
+        <span class="muted">Confirm final deadlines with the local filing officer before filing.</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>State</th>
+              <th>2027 Date</th>
+              <th>Type</th>
+              <th>Milestone &amp; Verified Rule</th>
+              <th>Official Source</th>
+              <th>Tools</th>
+            </tr>
+          </thead>
+          <tbody id="deadlines-tbody">
+            <tr><td colspan="6" class="status-note">Loading 2027-us-local-election-deadlines.json...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="panel-fees" class="hidden" role="tabpanel" aria-labelledby="tab-fees">
+      <div class="controls">
+        <label>
+          <span class="muted" style="display:block;margin-bottom:4px;">Filter by state</span>
+          <select id="fee-state" aria-label="Filter fees by state">
+            <option value="">All states</option>
+          </select>
+        </label>
+        <label>
+          <span class="muted" style="display:block;margin-bottom:4px;">Search fee text or statute</span>
+          <input id="fee-search" type="search" placeholder="e.g. no fee, no charge, $20, Ohio..." />
+        </label>
+        <div>
+          <span class="muted" style="display:block;margin-bottom:4px;">Groundgame availability</span>
+          <div class="chip-group" role="group" aria-label="Availability filter">
+            <button class="chip" data-avail="all" aria-pressed="true" type="button">All</button>
+            <button class="chip" data-avail="preloaded" aria-pressed="false" type="button">Loaded ($10/mo)</button>
+            <button class="chip" data-avail="bring_your_own" aria-pressed="false" type="button">BYO List ($0 Free)</button>
+          </div>
+        </div>
+      </div>
+      <div class="meta-bar">
+        <span id="fee-count">Loading official state fee rows...</span>
+        <span class="muted">Fees change; verify current schedule and permitted use with the official office.</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>State</th>
+              <th>Official Fee Schedule</th>
+              <th>Groundgame Plan</th>
+              <th>Official Request &amp; Source</th>
+              <th>Read On</th>
+            </tr>
+          </thead>
+          <tbody id="fees-tbody">
+            <tr><td colspan="5" class="status-note">Loading us-state-voter-file-costs.json...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel" id="downloads">
+      <h2>Download Raw CSV &amp; JSON (SHA-256 Verified)</h2>
+      <p class="muted" style="margin-top:0;">
+        Every file is UTF-8, RFC 4180 compliant, and licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC-BY-4.0</a>. See <a href="https://github.com/Homefield-LLC/us-local-election-dates-2027/blob/main/DATA_DICTIONARY.md">DATA_DICTIONARY.md</a> for column definitions.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>File</th>
+              <th>Rows</th>
+              <th>SHA-256 Checksum</th>
+              <th>Download</th>
+            </tr>
+          </thead>
+          <tbody id="manifest-tbody">
+            <tr><td colspan="4" class="status-note">Loading data/manifest.json...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel" id="cite">
+      <h2>How to Cite This Dataset</h2>
+      <div class="grid-2">
+        <div class="subcard">
+          <h3>Plain Text Citation</h3>
+          <pre id="cite-plain">Groundgame. "2027 US local election and filing deadlines" and "US state voter list costs." https://candidate.gg/open-data/ (CC-BY-4.0).</pre>
+          <button class="btn copy-btn" data-copy-target="cite-plain" type="button">Copy Plain Text</button>
+        </div>
+        <div class="subcard">
+          <h3>HTML Credit Line</h3>
+          <pre id="cite-html">Data: &lt;a href="https://candidate.gg/open-data/"&gt;Groundgame open civic data&lt;/a&gt; (CC-BY-4.0)</pre>
+          <button class="btn copy-btn" data-copy-target="cite-html" type="button">Copy HTML</button>
+        </div>
+      </div>
+      <div class="subcard" style="margin-top:14px;">
+        <h3>BibTeX</h3>
+        <pre id="cite-bibtex">@misc{groundgame_open_civic_data_2027,
+  author       = {{Groundgame}},
+  title        = {2027 US Local Election Deadlines and State Voter List Costs},
+  year         = {2026},
+  howpublished = {\url{https://candidate.gg/open-data/}},
+  note         = {Licensed CC-BY-4.0.}
+}</pre>
+        <button class="btn copy-btn" data-copy-target="cite-bibtex" type="button">Copy BibTeX</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Free Interactive Planning Tools on candidate.gg</h2>
+      <div class="grid-2">
+        <div class="subcard">
+          <h3>2027 Local Filing Deadline Finder</h3>
+          <p class="muted">Filter election dates, filing windows, signature thresholds, and local clerk links by state.</p>
+          <a class="btn" href="https://candidate.gg/tools/filing-deadline-finder/">Launch Finder</a>
+        </div>
+        <div class="subcard">
+          <h3>Win-Number &amp; Walk-List Calculator</h3>
+          <p class="muted">Estimate vote targets, door-knocking pace, and mail universe sizing for local municipal races.</p>
+          <a class="btn" href="https://candidate.gg/tools/win-number-calculator/">Open Calculator</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p style="margin:0 0 6px;">
+        Published by <strong>Groundgame</strong> (Homefield Groundgame LLC) · Canonical catalog: <a href="https://candidate.gg/open-data/">https://candidate.gg/open-data/</a> · Source repo: <a href="https://github.com/Homefield-LLC/us-local-election-dates-2027">Homefield-LLC/us-local-election-dates-2027</a>
+      </p>
+      <p style="margin:0;">
+        Planning reference only, not legal advice. Every row is derived from official statutory or election office records and carries a direct source link.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const RAW_BASE = "https://raw.githubusercontent.com/Homefield-LLC/us-local-election-dates-2027/main/";
+      let deadlineRows = [];
+      let feeRows = [];
+      let selectedFactType = "all";
+      let selectedAvail = "all";
+
+      function esc(val) {
+        return String(val ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function safeHttps(url) {
+        try {
+          const u = new URL(String(url || ""));
+          return u.protocol === "https:" ? u.href : "";
+        } catch {
+          return "";
+        }
+      }
+
+      async function fetchJsonWithFallback(relPath) {
+        try {
+          const res = await fetch("./" + relPath, { cache: "no-cache" });
+          if (res.ok) return await res.json();
+        } catch {}
+        const rawRes = await fetch(RAW_BASE + relPath, { cache: "no-cache" });
+        if (!rawRes.ok) throw new Error("Could not load " + relPath);
+        return await rawRes.json();
+      }
+
+      function badgeForFact(type) {
+        if (type === "filing_date") return '<span class="badge badge-filing">Filing</span>';
+        if (type === "election_date") return '<span class="badge badge-election">Election Day</span>';
+        return '<span class="badge badge-rule">Local Rule</span>';
+      }
+
+      function populateStateSelect(selectEl, rows) {
+        const states = Array.from(new Set(rows.map((r) => r.state_name).filter(Boolean))).sort();
+        for (const st of states) {
+          const opt = document.createElement("option");
+          opt.value = st;
+          opt.textContent = st;
+          selectEl.appendChild(opt);
+        }
+      }
+
+      function renderDeadlines() {
+        const stateVal = document.getElementById("deadline-state").value;
+        const q = document.getElementById("deadline-search").value.trim().toLowerCase();
+        const filtered = deadlineRows.filter((r) => {
+          if (stateVal && r.state_name !== stateVal) return false;
+          if (selectedFactType !== "all" && r.fact_type !== selectedFactType) return false;
+          if (!q) return true;
+          const hay = [r.state_name, r.state_code, r.date_2027, r.label, r.description, r.source_status]
+            .join(" ")
+            .toLowerCase();
+          return hay.includes(q);
+        });
+        document.getElementById("deadline-count").textContent =
+          "Showing " + filtered.length + " of " + deadlineRows.length + " verified 2027 records";
+        const tbody = document.getElementById("deadlines-tbody");
+        if (!filtered.length) {
+          tbody.innerHTML = '<tr><td colspan="6" class="status-note">No matching 2027 records found.</td></tr>';
+          return;
+        }
+        tbody.innerHTML = filtered
+          .map((r) => {
+            const src = safeHttps(r.source_url);
+            const guide = safeHttps(r.guide_url);
+            const finder = safeHttps(r.finder_url);
+            let srcHost = "Official source";
+            if (src) {
+              try { srcHost = new URL(src).hostname; } catch {}
+            }
+            return (
+              "<tr>" +
+              "<td><strong>" + esc(r.state_name) + "</strong><div class=\"muted\">Verified " + esc(r.verified_on || "n/a") + "</div></td>" +
+              "<td class=\"mono\">" + esc(r.date_2027 || "Local / charter") + "</td>" +
+              "<td>" + badgeForFact(r.fact_type) + "</td>" +
+              "<td><strong>" + esc(r.label) + "</strong><div class=\"muted\" style=\"margin-top:3px;\">" + esc(r.description) + "</div></td>" +
+              "<td>" + (src ? '<a href="' + esc(src) + '" target="_blank" rel="noopener noreferrer">' + esc(srcHost) + "</a>" : "n/a") + "</td>" +
+              "<td>" +
+                (guide ? '<div><a href="' + esc(guide) + '" target="_blank" rel="noopener">State Guide</a></div>' : "") +
+                (finder ? '<div><a href="' + esc(finder) + '" target="_blank" rel="noopener">Finder</a></div>' : "") +
+              "</td>" +
+              "</tr>"
+            );
+          })
+          .join("");
+      }
+
+      function renderFees() {
+        const stateVal = document.getElementById("fee-state").value;
+        const q = document.getElementById("fee-search").value.trim().toLowerCase();
+        const filtered = feeRows.filter((r) => {
+          if (stateVal && r.state_name !== stateVal) return false;
+          if (selectedAvail !== "all" && r.groundgame_list_availability !== selectedAvail) return false;
+          if (!q) return true;
+          const hay = [r.state_name, r.state_code, r.official_fee, r.fee_note, r.fee_source_label]
+            .join(" ")
+            .toLowerCase();
+          return hay.includes(q);
+        });
+        document.getElementById("fee-count").textContent =
+          "Showing " + filtered.length + " of " + feeRows.length + " state voter list fee records";
+        const tbody = document.getElementById("fees-tbody");
+        if (!filtered.length) {
+          tbody.innerHTML = '<tr><td colspan="5" class="status-note">No matching state fee records found.</td></tr>';
+          return;
+        }
+        tbody.innerHTML = filtered
+          .map((r) => {
+            const feeSrc = safeHttps(r.fee_source_url);
+            const portal = safeHttps(r.official_portal_url);
+            const statePage = safeHttps(r.state_page_url);
+            const planBadge =
+              r.groundgame_list_availability === "preloaded"
+                ? '<span class="badge badge-election">Loaded ($10/mo Candidate)</span>'
+                : '<span class="badge badge-filing">BYO List ($0 Free)</span>';
+            return (
+              "<tr>" +
+              "<td><strong>" + esc(r.state_name) + "</strong>" +
+                (statePage ? '<div class="muted"><a href="' + esc(statePage) + '" target="_blank" rel="noopener">State details</a></div>' : "") +
+              "</td>" +
+              "<td>" + esc(r.official_fee || "Confirm with official election office") +
+                (r.fee_note ? '<div class="muted" style="margin-top:4px;">' + esc(r.fee_note) + "</div>" : "") +
+              "</td>" +
+              "<td>" + planBadge + "</td>" +
+              "<td>" +
+                (portal ? '<div><a href="' + esc(portal) + '" target="_blank" rel="noopener noreferrer">Official Request Portal</a></div>' : "") +
+                (feeSrc ? '<div class="muted"><a href="' + esc(feeSrc) + '" target="_blank" rel="noopener noreferrer">' + esc(r.fee_source_label || "Fee source") + "</a></div>" : "") +
+              "</td>" +
+              "<td class=\"mono\">" + esc(r.fee_verified_on || "n/a") + "</td>" +
+              "</tr>"
+            );
+          })
+          .join("");
+      }
+
+      function renderManifest(manifest) {
+        const tbody = document.getElementById("manifest-tbody");
+        const files = [];
+        if (Array.isArray(manifest.datasets)) {
+          for (const ds of manifest.datasets) {
+            if (Array.isArray(ds.files)) {
+              for (const f of ds.files) {
+                files.push({
+                  path: f.path || f.file || "",
+                  rows: ds.row_count ?? f.row_count ?? "",
+                  sha256: f.sha256 || "",
+                });
+              }
+            }
+          }
+        } else if (Array.isArray(manifest.files)) {
+          for (const f of manifest.files) {
+            files.push({
+              path: f.path || f.file || "",
+              rows: f.rows ?? f.row_count ?? "",
+              sha256: f.sha256 || "",
+            });
+          }
+        }
+        if (!files.length) {
+          tbody.innerHTML =
+            '<tr><td colspan="4" class="status-note"><a href="https://github.com/Homefield-LLC/us-local-election-dates-2027/tree/main/data">Browse data files on GitHub</a></td></tr>';
+          return;
+        }
+        tbody.innerHTML = files
+          .map((f) => {
+            const cleanPath = String(f.path).replace(/^\/+/, "");
+            const rawHref = RAW_BASE + cleanPath;
+            return (
+              "<tr>" +
+              '<td class="mono">' + esc(cleanPath) + "</td>" +
+              "<td>" + esc(f.rows) + "</td>" +
+              '<td class="mono" style="word-break:break-all;">' + esc(f.sha256) + "</td>" +
+              '<td><a class="btn" href="' + esc(rawHref) + '" download>Download</a></td>' +
+              "</tr>"
+            );
+          })
+          .join("");
+      }
+
+      // Tabs
+      const tabDeadlines = document.getElementById("tab-deadlines");
+      const tabFees = document.getElementById("tab-fees");
+      const panelDeadlines = document.getElementById("panel-deadlines");
+      const panelFees = document.getElementById("panel-fees");
+      function setTab(which) {
+        const isD = which === "deadlines";
+        tabDeadlines.setAttribute("aria-selected", String(isD));
+        tabFees.setAttribute("aria-selected", String(!isD));
+        panelDeadlines.classList.toggle("hidden", !isD);
+        panelFees.classList.toggle("hidden", isD);
+      }
+      tabDeadlines.addEventListener("click", () => setTab("deadlines"));
+      tabFees.addEventListener("click", () => setTab("fees"));
+
+      // Filter listeners
+      document.getElementById("deadline-state").addEventListener("change", renderDeadlines);
+      document.getElementById("deadline-search").addEventListener("input", renderDeadlines);
+      document.querySelectorAll("[data-fact-type]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectedFactType = btn.getAttribute("data-fact-type") || "all";
+          document.querySelectorAll("[data-fact-type]").forEach((b) =>
+            b.setAttribute("aria-pressed", String(b === btn)),
+          );
+          renderDeadlines();
+        });
+      });
+
+      document.getElementById("fee-state").addEventListener("change", renderFees);
+      document.getElementById("fee-search").addEventListener("input", renderFees);
+      document.querySelectorAll("[data-avail]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectedAvail = btn.getAttribute("data-avail") || "all";
+          document.querySelectorAll("[data-avail]").forEach((b) =>
+            b.setAttribute("aria-pressed", String(b === btn)),
+          );
+          renderFees();
+        });
+      });
+
+      // Copy buttons
+      document.querySelectorAll(".copy-btn").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const targetId = btn.getAttribute("data-copy-target");
+          const el = targetId ? document.getElementById(targetId) : null;
+          if (!el) return;
+          try {
+            await navigator.clipboard.writeText(el.textContent || "");
+            const orig = btn.textContent;
+            btn.textContent = "Copied";
+            setTimeout(() => { btn.textContent = orig; }, 1600);
+          } catch {}
+        });
+      });
+
+      Promise.all([
+        fetchJsonWithFallback("data/2027-us-local-election-deadlines.json"),
+        fetchJsonWithFallback("data/us-state-voter-file-costs.json"),
+        fetchJsonWithFallback("data/manifest.json"),
+      ])
+        .then(([deadlinesJson, feesJson, manifestJson]) => {
+          deadlineRows = Array.isArray(deadlinesJson.rows) ? deadlinesJson.rows : [];
+          feeRows = Array.isArray(feesJson.rows) ? feesJson.rows : [];
+
+          const statesCount = new Set([
+            ...deadlineRows.map((r) => r.state_code),
+            ...feeRows.map((r) => r.state_code),
+          ]).size;
+          document.getElementById("stat-states").textContent = String(statesCount);
+          document.getElementById("stat-deadlines").textContent = String(deadlineRows.length);
+          document.getElementById("stat-fees").textContent = String(feeRows.length);
+          const updated = deadlinesJson.data_updated || manifestJson.data_updated || "Current";
+          document.getElementById("stat-updated").textContent = String(updated);
+
+          document.getElementById("cite-plain").textContent =
+            'Groundgame. "2027 US local election and filing deadlines" and "US state voter list costs." https://candidate.gg/open-data/ (data verified ' +
+            updated +
+            "). CC-BY-4.0.";
+
+          populateStateSelect(document.getElementById("deadline-state"), deadlineRows);
+          populateStateSelect(document.getElementById("fee-state"), feeRows);
+          renderDeadlines();
+          renderFees();
+          renderManifest(manifestJson);
+        })
+        .catch((err) => {
+          const msg = "Could not load dataset files (" + esc(err && err.message ? err.message : "network error") + ").";
+          document.getElementById("deadlines-tbody").innerHTML = '<tr><td colspan="6" class="status-note">' + msg + "</td></tr>";
+          document.getElementById("fees-tbody").innerHTML = '<tr><td colspan="5" class="status-note">' + msg + "</td></tr>";
+        });
+    })();
+  </script>
+</body>
+</html>
